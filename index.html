@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox & Hema | فوكس وهيما للكوتشيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">FH</span>
+        <span class="brand-name" data-i18n="brandName">فوكس وهيما</span>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="navHome">الرئيسية</a>
+        <a href="#collection" data-i18n="navCollection">الكولكشن</a>
+        <a href="#about" data-i18n="navAbout">عن المحل</a>
+        <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="icon-btn" aria-label="Switch Language">EN</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menuToggle" class="menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text reveal">
+        <span class="eyebrow" data-i18n="heroBadge">تشكيلة 2026 الجديدة</span>
+        <h1 data-i18n="heroTitle">خطوتك بتفرق.. اختار ستايلك من فوكس وهيما</h1>
+        <p data-i18n="heroDesc">أحدث موديلات السنيكرز والكوتشيات الرياضية والكاجوال بخامات مريحة وأسعار تنافسية.</p>
+        <div class="hero-buttons">
+          <a href="#collection" class="btn btn-primary" data-i18n="heroBtnShop">تصفح الموديلات</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="heroBtnContact">اطلب عبر واتساب</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-card-visual">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Fox and Hema Sneaker" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection" class="collection section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 data-i18n="collectionTitle">أحدث الكوتشيات</h2>
+        <p data-i18n="collectionSub">اختر الفئة المناسبة لإطلالتك اليومية</p>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar">
+        <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+        <button class="filter-btn" data-filter="running" data-i18n="filterRunning">جري ورياضة</button>
+        <button class="filter-btn" data-filter="casual" data-i18n="filterCasual">كاجوال</button>
+        <button class="filter-btn" data-filter="classic" data-i18n="filterClassic">كلاسيك</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="container about-grid reveal">
+      <div class="about-card">
+        <h3 data-i18n="feat1Title">خامات عالية الجودة</h3>
+        <p data-i18n="feat1Desc">ننتقي أفضل الموديلات المريحة للقدم والمناسبة للاستخدام اليومي الشاق.</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i18n="feat2Title">معاينة قبل الاستلام</h3>
+        <p data-i18n="feat2Desc">اطلب مقاسك وشحن سريع مع إمكانية المعاينة والاستبدال بكل سهولة.</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i18n="feat3Title">تحديث مستمر للموديلات</h3>
+        <p data-i18n="feat3Desc">بنوفرلك أحدث التريندات في عالم السنيكرز أول بأول وبأفضل سعر.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="container contact-box reveal">
+      <h2 data-i18n="contactTitle">جاهز تطلب مقاسك؟</h2>
+      <p data-i18n="contactDesc">تواصل معانا مباشرة على واتساب وه
