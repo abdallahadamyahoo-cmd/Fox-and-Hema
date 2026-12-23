@@ -116,108 +116,106 @@ const products = [
 let currentLang = "ar";
 let currentFilter = "all";
 
-const productsGrid = document.getElementById("productsGrid");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const langToggle = document.getElementById("langToggle");
-const themeToggle = document.getElementById("themeToggle");
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-const generalWhatsapp = document.getElementById("generalWhatsapp");
+document.addEventListener("DOMContentLoaded", () => {
+  const productsGrid = document.getElementById("productsGrid");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const langToggle = document.getElementById("langToggle");
+  const themeToggle = document.getElementById("themeToggle");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const generalWhatsapp = document.getElementById("generalWhatsapp");
 
-function renderProducts() {
-  const t = translations[currentLang];
-  const filtered = currentFilter === "all"
-    ? products
-    : products.filter(p => p.category === currentFilter);
+  function renderProducts() {
+    if (!productsGrid) return;
+    const t = translations[currentLang];
+    const filtered = currentFilter === "all"
+      ? products
+      : products.filter(p => p.category === currentFilter);
 
-  productsGrid.innerHTML = filtered.map(p => {
-    const title = currentLang === "ar" ? p.nameAr : p.nameEn;
-    const cat = currentLang === "ar" ? p.catAr : p.catEn;
-    const msg = encodeURIComponent(
-      currentLang === "ar"
-        ? `أهلاً، عاوز أطلب كوتشي: ${title} (${p.price} ج.م)`
-        : `Hi, I'd like to order: ${title} (${p.price} EGP)`
-    );
+    productsGrid.innerHTML = filtered.map(p => {
+      const title = currentLang === "ar" ? p.nameAr : p.nameEn;
+      const cat = currentLang === "ar" ? p.catAr : p.catEn;
+      const msg = encodeURIComponent(
+        currentLang === "ar"
+          ? `أهلاً، عاوز أطلب كوتشي: ${title} (${p.price} ج.م)`
+          : `Hi, I'd like to order: ${title} (${p.price} EGP)`
+      );
 
-    return `
-      <article class="product-card">
-        <img class="product-image" src="${p.image}" alt="${title}" loading="lazy" />
-        <div class="product-body">
-          <span class="product-cat">${cat}</span>
-          <h3 class="product-title">${title}</h3>
-          <div class="product-meta">
-            <span class="product-price">${p.price} ${t.currency}</span>
-            <span class="product-sizes">${t.sizesLabel} ${p.sizes}</span>
+      return `
+        <article class="product-card">
+          <img class="product-image" src="${p.image}" alt="${title}" loading="lazy" />
+          <div class="product-body">
+            <span class="product-cat">${cat}</span>
+            <h3 class="product-title">${title}</h3>
+            <div class="product-meta">
+              <span class="product-price">${p.price} ${t.currency}</span>
+              <span class="product-sizes">${t.sizesLabel} ${p.sizes}</span>
+            </div>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="btn btn-primary">${t.orderBtn}</a>
           </div>
-          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="btn btn-primary">${t.orderBtn}</a>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
+        </article>
+      `;
+    }).join("");
+  }
 
-function applyLanguage(lang) {
-  currentLang = lang;
-  const html = document.documentElement;
-  html.lang = lang;
-  html.dir = lang === "ar" ? "rtl" : "ltr";
-  langToggle.textContent = lang === "ar" ? "EN" : "AR";
-
-  const t = translations[lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (t[key]) el.textContent = t[key];
-  });
-
-  generalWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-  renderProducts();
-}
-
-// Filters
-filterButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentFilter = btn.dataset.filter;
-    renderProducts();
-  });
-});
-
-// Language Toggle
-langToggle.addEventListener("click", () => {
-  applyLanguage(currentLang === "ar" ? "en" : "ar");
-});
-
-// Theme Toggle
-themeToggle.addEventListener("click", () => {
-  const html = document.documentElement;
-  const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
-  html.setAttribute("data-theme", next);
-});
-
-// Mobile Menu Toggle
-menuToggle.addEventListener("click", () => {
-  menuToggle.classList.toggle("active");
-  navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    menuToggle.classList.remove("active");
-    navLinks.classList.remove("open");
-  });
-});
-
-// Calm Scroll Reveal
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
+    if (langToggle) {
+      langToggle.textContent = lang === "ar" ? "EN" : "AR";
     }
+
+    const t = translations[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+
+    if (generalWhatsapp) {
+      generalWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+    }
+
+    renderProducts();
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderProducts();
+    });
   });
-}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    });
+  }
 
-// Init
-applyLanguage("ar");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+      html.setAttribute("data-theme", next);
+    });
+  }
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      menuToggle.classList.toggle("active");
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menuToggle.classList.remove("active");
+        navLinks.classList.remove("open");
+      });
+    });
+  }
+
+  applyLanguage("ar");
+});
