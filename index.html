@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -56,7 +56,7 @@
   <!-- Hero Section -->
   <section id="home" class="hero">
     <div class="container hero-content">
-      <div class="hero-text reveal">
+      <div class="hero-text">
         <span class="eyebrow" data-i18n="heroBadge">تشكيلة 2026 الجديدة</span>
         <h1 data-i18n="heroTitle">خطوتك بتفرق.. اختار ستايلك من فوكس وهيما</h1>
         <p data-i18n="heroDesc">أحدث موديلات السنيكرز والجزم الكاجوال والرياضية والكلاسيك بخامات مريحة وأسعار تنافسية.</p>
@@ -65,7 +65,7 @@
           <a href="#contact" class="btn btn-outline" data-i18n="heroBtnContact">اطلب عبر واتساب</a>
         </div>
       </div>
-      <div class="hero-visual reveal">
+      <div class="hero-visual">
         <div class="hero-card-visual">
           <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Fox and Hema Sneaker" />
         </div>
@@ -76,12 +76,12 @@
   <!-- Collection Section -->
   <section id="collection" class="collection section">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <h2 data-i18n="collectionTitle">أقسام المحل</h2>
         <p data-i18n="collectionSub">اختر القسم المناسب لإطلالتك</p>
       </div>
 
-      <div class="filter-bar reveal" id="filterBar">
+      <div class="filter-bar" id="filterBar">
         <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
         <button class="filter-btn" data-filter="sneakers" data-i18n="filterSneakers">سنيكرز</button>
         <button class="filter-btn" data-filter="casual" data-i18n="filterCasual">جزم كاجوال</button>
@@ -98,7 +98,7 @@
 
   <!-- About Section -->
   <section id="about" class="about section">
-    <div class="container about-grid reveal">
+    <div class="container about-grid">
       <div class="about-card">
         <h3 data-i18n="feat1Title">خامات عالية الجودة</h3>
         <p data-i18n="feat1Desc">ننتقي أفضل الموديلات المريحة للقدم والمناسبة للاستخدام اليومي الشاق.</p>
@@ -116,34 +116,63 @@
 
   <!-- Contact Section -->
   <section id="contact" class="contact section">
-    <div class="container contact-box reveal">
+    <div class="container contact-box">
       <h2 data-i18n="contactTitle">جاهز تطلب مقاسك؟</h2>
-      <p data-i18n="contactDesc">تواصل معانا مباشرة على واتساب وهنأكدلك المقاس والسعر والتوصيل فوراً
-        <!-- Rendered by app.js -->
-      </div>
+      <p data-i18n="contactDesc">تواصل معانا مباشرة على واتساب وهنأكدلك المقاس والسعر والتوصيل فوراً.</p>
+      <a id="generalWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="contactBtn">محادثة واتساب</a>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="about section">
-    <div class="container about-grid reveal">
-      <div class="about-card">
-        <h3 data-i18n="feat1Title">خامات عالية الجودة</h3>
-        <p data-i18n="feat1Desc">ننتقي أفضل الموديلات المريحة للقدم والمناسبة للاستخدام اليومي الشاق.</p>
-      </div>
-      <div class="about-card">
-        <h3 data-i18n="feat2Title">معاينة قبل الاستلام</h3>
-        <p data-i18n="feat2Desc">اطلب مقاسك وشحن سريع مع إمكانية المعاينة والاستبدال بكل سهولة.</p>
-      </div>
-      <div class="about-card">
-        <h3 data-i18n="feat3Title">تحديث مستمر للموديلات</h3>
-        <p data-i18n="feat3Desc">بنوفرلك أحدث التريندات في عالم السنيكرز أول بأول وبأفضل سعر.</p>
-      </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerCopy">© 2026 فوكس وهيما للكوتشيات. جميع الحقوق محفوظة.</p>
     </div>
-  </section>
+  </footer>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact section">
-    <div class="container contact-box reveal">
-      <h2 data-i18n="contactTitle">جاهز تطلب مقاسك؟</h2>
-      <p data-i18n="contactDesc">تواصل معانا مباشرة على واتساب وه
+  <!-- Direct Buttons Script -->
+  <script>
+    (function () {
+      const themeBtn = document.getElementById("themeToggle");
+      const menuBtn = document.getElementById("menuToggle");
+      const nav = document.getElementById("navLinks");
+      const langBtn = document.getElementById("langToggle");
+
+      if (themeBtn) {
+        themeBtn.onclick = function () {
+          const html = document.documentElement;
+          const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          html.setAttribute("data-theme", next);
+        };
+      }
+
+      if (menuBtn && nav) {
+        menuBtn.onclick = function () {
+          menuBtn.classList.toggle("active");
+          nav.classList.toggle("open");
+        };
+        nav.querySelectorAll("a").forEach(function (a) {
+          a.onclick = function () {
+            menuBtn.classList.remove("active");
+            nav.classList.remove("open");
+          };
+        });
+      }
+
+      if (langBtn) {
+        langBtn.onclick = function () {
+          const html = document.documentElement;
+          const next = html.lang === "ar" ? "en" : "ar";
+          html.lang = next;
+          html.dir = next === "ar" ? "rtl" : "ltr";
+          langBtn.textContent = next === "ar" ? "EN" : "AR";
+          if (typeof applyLanguage === "function") {
+            applyLanguage(next);
+          }
+        };
+      }
+    })();
+  </script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
