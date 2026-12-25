@@ -21,7 +21,7 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#home" data-i18n="navHome">الرئيسية</a>
-        <a href="#collection" data-i18n="navCollection">الكولكشن</a>
+        <a href="#collection" data-i18n="navCollection">الأقسام</a>
         <a href="#about" data-i18n="navAbout">عن المحل</a>
         <a href="#contact" data-i18n="navContact">تواصل معنا</a>
       </nav>
@@ -59,9 +59,9 @@
       <div class="hero-text reveal">
         <span class="eyebrow" data-i18n="heroBadge">تشكيلة 2026 الجديدة</span>
         <h1 data-i18n="heroTitle">خطوتك بتفرق.. اختار ستايلك من فوكس وهيما</h1>
-        <p data-i18n="heroDesc">أحدث موديلات السنيكرز والكوتشيات الرياضية والكاجوال بخامات مريحة وأسعار تنافسية.</p>
+        <p data-i18n="heroDesc">أحدث موديلات السنيكرز والجزم الكاجوال والرياضية والكلاسيك بخامات مريحة وأسعار تنافسية.</p>
         <div class="hero-buttons">
-          <a href="#collection" class="btn btn-primary" data-i18n="heroBtnShop">تصفح الموديلات</a>
+          <a href="#collection" class="btn btn-primary" data-i18n="heroBtnShop">تصفح الأقسام</a>
           <a href="#contact" class="btn btn-outline" data-i18n="heroBtnContact">اطلب عبر واتساب</a>
         </div>
       </div>
@@ -77,18 +77,48 @@
   <section id="collection" class="collection section">
     <div class="container">
       <div class="section-header reveal">
-        <h2 data-i18n="collectionTitle">أحدث الكوتشيات</h2>
-        <p data-i18n="collectionSub">اختر الفئة المناسبة لإطلالتك اليومية</p>
+        <h2 data-i18n="collectionTitle">أقسام المحل</h2>
+        <p data-i18n="collectionSub">اختر القسم المناسب لإطلالتك</p>
       </div>
 
       <div class="filter-bar reveal" id="filterBar">
         <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
-        <button class="filter-btn" data-filter="running" data-i18n="filterRunning">جري ورياضة</button>
-        <button class="filter-btn" data-filter="casual" data-i18n="filterCasual">كاجوال</button>
+        <button class="filter-btn" data-filter="sneakers" data-i18n="filterSneakers">سنيكرز</button>
+        <button class="filter-btn" data-filter="casual" data-i18n="filterCasual">جزم كاجوال</button>
+        <button class="filter-btn" data-filter="running" data-i18n="filterRunning">رانينج ورياضة</button>
         <button class="filter-btn" data-filter="classic" data-i18n="filterClassic">كلاسيك</button>
+        <button class="filter-btn" data-filter="boots" data-i18n="filterBoots">بوت وهاف بوت</button>
       </div>
 
       <div class="products-grid" id="productsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="container about-grid reveal">
+      <div class="about-card">
+        <h3 data-i18n="feat1Title">خامات عالية الجودة</h3>
+        <p data-i18n="feat1Desc">ننتقي أفضل الموديلات المريحة للقدم والمناسبة للاستخدام اليومي الشاق.</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i18n="feat2Title">شحن سريع لجميع المحافظات</h3>
+        <p data-i18n="feat2Desc">توصيل لحد باب البيت في أسرع وقت وبأفضل تكلفة شحن.</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i18n="feat3Title">تحديث مستمر للموديلات</h3>
+        <p data-i18n="feat3Desc">بنوفرلك أحدث التريندات في عالم السنيكرز والجزم أول بأول وبأفضل سعر.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="container contact-box reveal">
+      <h2 data-i18n="contactTitle">جاهز تطلب مقاسك؟</h2>
+      <p data-i18n="contactDesc">تواصل معانا مباشرة على واتساب وهنأكدلك المقاس والسعر والتوصيل فوراً
         <!-- Rendered by app.js -->
       </div>
     </div>
