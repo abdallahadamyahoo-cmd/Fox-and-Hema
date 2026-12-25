@@ -1,4 +1,4 @@
-// === Store Settings (غير رقم الواتساب من هنا) ===
+// === Store Settings 
 const WHATSAPP_NUMBER = "201000000000";
 
 const translations = {
